@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quiz: Translation Theory</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="card">
+      <h1>Quiz: Translation Theory</h1>
+      <div class="meta">Ôn tập lý thuyết dịch thuật</div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="true-false">
+          True/False (95 câu)
+        </button>
+        <button class="tab-btn" data-tab="essay">Tự Luận (26 câu)</button>
+      </div>
+
+      <!-- TAB TRUE/FALSE -->
+      <div id="true-false" class="tab-content active">
+        <div id="quiz-area">
+          <div id="question" class="question">Loading...</div>
+
+          <div class="controls">
+            <button id="btn-true">True</button>
+            <button id="btn-false" class="gray">False</button>
+            <button id="btn-skip" class="btn-inline">Bỏ qua</button>
+            <div style="flex: 1"></div>
+            <button id="btn-prev" class="btn-inline">‹ Trước</button>
+            <button id="btn-next" class="btn-inline">Sau ›</button>
+          </div>
+
+          <div class="progress" id="progress"></div>
+          <div class="feedback" id="feedback"></div>
+          <div class="score" id="score"></div>
+
+          <div class="review" id="review" style="display: none">
+            <h3>Kết quả</h3>
+            <div id="result-summary"></div>
+            <div class="result-list" id="result-list"></div>
+            <div style="margin-top: 12px">
+              <button id="btn-restart">Làm lại</button>
+              <button id="btn-export" class="btn-inline">
+                Tải JSON kết quả
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB TỰ LUẬN -->
+      <div id="essay" class="tab-content">
+        <div id="essay-area">
+          <div id="essay-question" class="question">Loading...</div>
+
+          <div class="essay-input">
+            <textarea
+              id="essay-answer"
+              placeholder="Nhập câu trả lời của bạn..."
+            ></textarea>
+          </div>
+
+          <div
+            class="essay-check"
+            id="essay-check"
+            style="
+              display: none;
+              margin: 12px 0;
+              padding: 12px;
+              border-radius: 8px;
+            "
+          >
+            <strong id="essay-check-result"></strong>
+            <div
+              id="essay-check-feedback"
+              style="margin-top: 8px; font-size: 14px"
+            ></div>
+          </div>
+
+          <div class="controls">
+            <button id="btn-essay-check" class="btn-inline">Kiểm tra ✓</button>
+            <button id="btn-essay-next" class="btn-inline">
+              Câu tiếp theo →
+            </button>
+            <button id="btn-essay-prev" class="btn-inline">← Câu trước</button>
+            <div style="flex: 1"></div>
+            <button id="btn-essay-skip" class="btn-inline">Bỏ qua</button>
+          </div>
+
+          <div class="progress" id="essay-progress"></div>
+
+          <div class="review" id="essay-review" style="display: none">
+            <h3>Kết quả Tự Luận</h3>
+            <div id="essay-result-list"></div>
+            <div style="margin-top: 12px">
+              <button id="btn-essay-restart">Làm lại</button>
+              <button id="btn-essay-export" class="btn-inline">
+                Tải kết quả
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
